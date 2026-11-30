@@ -12,7 +12,7 @@ Ce dépôt contient les sujets et les sources de départ. Pour chaque séance, o
 - [TP6 Patterns Template Method et State](TP6/SUJET.md).
 - [TD1 Un moteur d’échecs KRK qui joue mal, puis bien](TD1/SUJET.md), pour les FI.
 - [TD2 Une dépendance de trop](TD2/SUJET.md), pour les FI. Le [diaporama de la séance](TD2/R304_TD2_Diaporama.pdf) et des [notes d’explication](TD2/R304_TD2_Notes.pdf) sont fournis en PDF.
-- [TD3 Une règle du jeu mal placée](TD3/SUJET.md), pour les FI. Le [diaporama de la séance](TD3/R304_TD3_Diaporama.pdf) est fourni en PDF.
+- [TD3 Une règle du jeu mal placée](TD3/SUJET.md), pour les FI. Le [diaporama de la séance](TD3/R304_TD3_Diaporama_sujet.pdf) est fourni en PDF.
 
 ## Règle d’usage de l’IA
 
