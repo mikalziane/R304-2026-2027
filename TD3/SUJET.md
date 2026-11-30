@@ -58,14 +58,14 @@ La classe qui choisit le coup, `ChooseBestMoveService`, reçoit l’évaluateur 
 3. **Lancez** le test `choisitLeMatEnUnCoup` : cliquez sur la flèche verte située à gauche de son nom. **Résultat attendu :** il réussit. Le second test, `entreDeuxMatsChoisitLePlusRapide`, échouerait : il n’est pas encore écrit.
 4. **Complétez** le second test, `entreDeuxMatsChoisitLePlusRapide`. Il vérifie que, lorsque plusieurs coups mènent au mat, `ChooseBestMoveService` choisit celui qui mate le plus vite.
    - **Remplacez** la ligne `fail(...)` par le code du test, sur le modèle du premier test. Créez le service avec un `EvaluateurDeuxMats`.
-   - Position de départ : roi blanc en c3, tour en a5, roi noir en e7, et c’est aux blancs de jouer.
-   - **Complétez** la méthode `evaluate` de `EvaluateurDeuxMats`. Elle reçoit la position obtenue après le coup des blancs. Elle doit renvoyer « position perdue en 2 demi-coups » si la tour est en a1, et « position perdue en 6 demi-coups » sinon. Un demi-coup est le coup d’un seul camp.
-   - Résultat attendu du test : `ChooseBestMoveService` choisit le coup a5-a1.
+   - Position de départ : roi blanc en b6, tour en h6, roi noir en c8, et c’est aux blancs de jouer.
+   - **Complétez** la méthode `evaluate` de `EvaluateurDeuxMats`. Elle reçoit la position obtenue après le coup des blancs. Elle doit renvoyer « position perdue en 2 demi-coups » si la tour est en d6, et « position perdue en 6 demi-coups » sinon. Un demi-coup est le coup d’un seul camp.
+   - Résultat attendu du test : `ChooseBestMoveService` choisit le coup h6-d6. Après ce coup, le roi noir n’a qu’un coup légal, c8-b8, et la tour le mate ensuite en d8.
 
    Trois indications. `position.rook()` renvoie la case de la tour. Deux cases se comparent avec `equals`, et non avec `==`. `Evaluation.loss(n)` crée l’évaluation « position perdue en `n` demi-coups ».
 5. **Lancez** vos deux tests. **Résultat attendu :** ils réussissent.
 
-**Sur la feuille :** dans votre second test, pour quel camp la position est-elle perdue ? Pourquoi est-ce une bonne nouvelle pour les blancs ? Pourquoi `ChooseBestMoveService` préfère-t-elle a5-a1 aux autres coups ?
+**Sur la feuille :** dans votre second test, pour quel camp la position est-elle perdue ? Pourquoi est-ce une bonne nouvelle pour les blancs ? Pourquoi `ChooseBestMoveService` préfère-t-elle h6-d6 aux autres coups ?
 
 ## Partie 2 — Trouver et corriger le défaut (50 min)
 
@@ -145,5 +145,4 @@ Une règle du jeu ne doit être écrite qu’une fois, dans le domaine. Les autr
 
 ## Pour les groupes rapides (facultatif)
 
-1. **Écrivez** un troisième test de `ChooseBestMoveService`. Utilisez `EvaluateurFactice` et cette position : roi blanc en b6, tour en h8, roi noir en a8, et c’est aux noirs de jouer. Le roi noir est mat. `chooseMove` doit alors renvoyer un `Optional` vide, ce que `isEmpty()` permet de vérifier.
-2. **Modifiez** `Main` pour que le moteur utilise `RetrogradeTablebase` quand le programme est lancé avec l’argument `table`, et `NaiveOracle` sinon. La table se crée avec `RetrogradeTablebase.build()`. L’argument s’écrit dans le champ **Program arguments** de **Run > Edit Configurations…**. **Sur la feuille :** les fichiers que vous avez modifiés.
+**Écrivez** un troisième test de `ChooseBestMoveService`. Utilisez `EvaluateurFactice` et cette position : roi blanc en b6, tour en h8, roi noir en a8, et c’est aux noirs de jouer. Le roi noir est mat. `chooseMove` doit alors renvoyer un `Optional` vide, ce que `isEmpty()` permet de vérifier.
