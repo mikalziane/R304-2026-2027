@@ -19,7 +19,7 @@ La classe qui choisit le coup, `ChooseBestMoveService`, reçoit l’évaluateur 
 
 **Actions**
 
-1. **Créez** le package `org.chesskrk.application` sous `src/test/java` (clic droit, puis **New > Package**). **Créez**-y la classe de test `ChooseBestMoveServiceTest`. **Recopiez** le code ci-dessous à l’intérieur de cette classe, entre ses accolades. Avec `Alt+Entrée`, **importez** chaque nom affiché en rouge. Pour `Test` et `assertEquals`, choisissez `org.junit.jupiter.api`. Pour `Optional`, choisissez `java.util.Optional`. Pour tous les autres noms, choisissez le package `org.chesskrk`, et non `java.awt` ni `javax.swing`.
+1. **Créez** le package `org.chesskrk.application` sous `src/test/java` (clic droit, puis **New > Package**). **Créez**-y la classe de test `ChooseBestMoveServiceTest`. **Recopiez** le code ci-dessous à l’intérieur de cette classe, entre ses accolades. Avec `Alt+Entrée`, **importez** chaque nom affiché en rouge. Pour `Test`, `assertEquals` et `fail`, choisissez `org.junit.jupiter.api`. Pour `Optional`, choisissez `java.util.Optional`. Pour tous les autres noms, choisissez le package `org.chesskrk`, et non `java.awt` ni `javax.swing`.
 
    ```java
    static final class EvaluateurFactice implements EndgameOracle {
@@ -47,11 +47,17 @@ La classe qui choisit le coup, `ChooseBestMoveService`, reçoit l’évaluateur 
            return Evaluation.DRAW;
        }
    }
+
+   @Test
+   void entreDeuxMatsChoisitLePlusRapide() {
+       fail("Test à écrire à l'action 4");
+   }
    ```
 
 2. **Lisez** le premier évaluateur et le test. `EvaluateurFactice` distingue deux cas : une position de mat est perdue pour le camp qui doit jouer ; toute autre position est nulle. Dans le code, le camp qui doit jouer s’appelle le camp au trait. Le test part de cette position : roi blanc en b6, tour en h7, roi noir en a8, et c’est aux blancs de jouer. Il vérifie que `ChooseBestMoveService` choisit le coup h7-h8, qui mate le roi noir.
-3. **Lancez** ce test. **Résultat attendu :** il réussit.
-4. **Écrivez** un second test. Il vérifie que, lorsque plusieurs coups mènent au mat, `ChooseBestMoveService` choisit celui qui mate le plus vite.
+3. **Lancez** le test `choisitLeMatEnUnCoup` : cliquez sur la flèche verte située à gauche de son nom. **Résultat attendu :** il réussit. Le second test, `entreDeuxMatsChoisitLePlusRapide`, échouerait : il n’est pas encore écrit.
+4. **Complétez** le second test, `entreDeuxMatsChoisitLePlusRapide`. Il vérifie que, lorsque plusieurs coups mènent au mat, `ChooseBestMoveService` choisit celui qui mate le plus vite.
+   - **Remplacez** la ligne `fail(...)` par le code du test, sur le modèle du premier test. Créez le service avec un `EvaluateurDeuxMats`.
    - Position de départ : roi blanc en c3, tour en a5, roi noir en e7, et c’est aux blancs de jouer.
    - **Complétez** la méthode `evaluate` de `EvaluateurDeuxMats`. Elle reçoit la position obtenue après le coup des blancs. Elle doit renvoyer « position perdue en 2 demi-coups » si la tour est en a1, et « position perdue en 6 demi-coups » sinon. Un demi-coup est le coup d’un seul camp.
    - Résultat attendu du test : `ChooseBestMoveService` choisit le coup a5-a1.
