@@ -90,13 +90,56 @@ Une règle du jeu ne doit être écrite qu’une fois, dans le domaine. Les autr
 
 ## Pour les groupes rapides (facultatif)
 
+Ces trois exercices sont indépendants. Faites-les dans l’ordre que vous voulez.
+
+### Facultatif 1 — Un coup légal que l’ancien code refusait
+
 La méthode `blackKingMayGoTo`, que vous avez supprimée, avait un second défaut : elle interdisait au roi noir toutes les cases de la colonne de la tour, même quand le roi blanc se trouvait entre la tour et la case d’arrivée. Dans ce cas, la tour n’attaque pas cette case, et le coup est légal.
 
-**Écrivez** un test dans `ConsoleGameTest`, sur le modèle de `refuseQueLeRoiNoirResteEnEchec`. Ce test vérifie que la console accepte un tel coup.
+**Écrivez** un test dans `ConsoleGameTest`, sur le modèle de `refuseQueLeRoiNoirResteEnEchec`. Ce test vérifie que la console accepte un tel coup. Dans la position choisie, le roi blanc, en a3, se trouve entre la tour, en a1, et la case a5 : la tour n’attaque donc pas a5.
 
-- **Position de départ :** roi blanc en a3, tour en h1, roi noir en b6, et c’est aux blancs de jouer. Elle s’écrit `Position.of(Square.parse("a3"), Square.parse("h1"), Square.parse("b6"), Color.WHITE)`.
-- **Moteur factice :** sa tour va de h1 en a1, puis elle revient en h1.
+- **Position de départ :** roi blanc en a3, tour en h1, roi noir en b6, et c’est aux blancs de jouer. Elle s’écrit `Position.of(Square.parse("a3"), Square.parse("h1"), Square.parse("b6"), Color.WHITE)`. Passez-la au constructeur de `ConsoleGame`, à la place de `depart()`.
+- **Moteur factice :** reprenez la lambda du test `refuseQueLeRoiNoirResteEnEchec`, et changez-y les cases : si la tour est en h1, elle va en a1 ; sinon, elle va en h1.
 - **Saisies :** `a5`, puis `q`.
-- **Résultat attendu :** aucune ligne affichée ne commence par « Coup illégal », et le roi noir est en a5 : `partie.position().blackKing()` renvoie cette case.
+- **Ce que le test vérifie :** aucune ligne affichée ne commence par « Coup illégal », ce qui s’écrit avec `noneMatch` à la place de `anyMatch` ; et le roi noir est en a5, ce qui s’écrit `assertEquals(Square.parse("a5"), partie.position().blackKing())`.
 
 **Lancez** ce test. **Résultat attendu :** il réussit. Avec le code fourni au début du TD, il aurait échoué.
+
+### Facultatif 2 — Un moteur factice écrit comme une classe
+
+Dans le test `refuseQueLeRoiNoirResteEnEchec`, le moteur factice est écrit en une seule expression, appelée lambda. On peut aussi l’écrire comme une classe, comme l’évaluateur factice du TD3.
+
+**Actions**
+
+1. **Écrivez**, à l’intérieur de la classe `ConsoleGameTest`, une classe `static final class MoteurFactice` qui implémente l’interface `ChooseMoveUseCase`. Cette interface n’a qu’une méthode : `Optional<Move> chooseMove(Position position)`. Dans votre classe, cette méthode renvoie le coup de la tour vers a5 si la tour est en a1, et le coup de la tour vers a1 sinon. Un coup de la tour vers a5 s’écrit `new Move(position.rook(), Square.parse("a5"))`, et se place dans `Optional.of(...)`.
+2. **Remplacez**, dans le test, la lambda par `new MoteurFactice()` : la lambda est tout ce qui suit le signe `=`, sur deux lignes, jusqu’au point-virgule.
+3. **Relancez** le test. **Résultat attendu :** il réussit toujours.
+
+**Sur la feuille :** quelle interface le moteur factice implémente-t-il ? Quelle interface l’évaluateur factice du TD3 implémentait-il ? Dans chacun des deux cas, quelle classe le test vérifie-t-il ?
+
+### Facultatif 3 — Écrire un test d’architecture
+
+Les tests d’architecture de `CleanArchitectureTest` sont écrits avec une bibliothèque appelée ArchUnit. Chaque règle dit quelles dépendances sont interdites. Vous allez écrire une nouvelle règle, pour cette contrainte : **le domaine ne fait aucune entrée-sortie**. En Java, les classes d’entrée-sortie sont dans le package `java.io`.
+
+**Actions**
+
+1. **Ouvrez** `src/test/java/org/chesskrk/architecture/CleanArchitectureTest.java` et **lisez** la règle `domainIsPure`. **Sur la feuille :** traduisez cette règle en français.
+2. **Créez**, dans le même package, la classe de test `DomaineSansEntreeSortieTest`. **Recopiez**-y le code ci-dessous, puis **importez** chaque nom affiché en rouge avec `Alt+Entrée` : choisissez toujours un package qui commence par `com.tngtech.archunit`. Pour `noClasses`, choisissez **Import static method**, puis `ArchRuleDefinition.noClasses`.
+
+   ```java
+   @AnalyzeClasses(packages = "org.chesskrk", importOptions = ImportOption.DoNotIncludeTests.class)
+   class DomaineSansEntreeSortieTest {
+
+       @ArchTest
+       static final ArchRule leDomaineNeFaitAucuneEntreeSortie = noClasses()
+               .that().resideInAPackage("À COMPLÉTER")
+               .should().dependOnClassesThat().resideInAPackage("À COMPLÉTER");
+   }
+   ```
+
+3. **Complétez** les deux noms de packages, sur le modèle de `domainIsPure`. Le premier est celui du domaine, tel qu’il est écrit dans `domainIsPure`. Le second est celui des entrées-sorties. Un nom de package terminé par `..`, comme `"java.io.."`, désigne ce package et tous ses sous-packages.
+4. **Lancez** ce test. **Résultat attendu :** il réussit.
+5. **Ajoutez** la ligne `System.out.println("essai");` au début de la méthode `isLegalMove` de `Rules`, puis **relancez** le test. **Résultat attendu :** il échoue. **Sur la feuille :** recopiez la ligne du message d’erreur qui contient `Rules.isLegalMove` et `java.io.PrintStream`, avec son numéro de ligne.
+6. **Supprimez** la ligne ajoutée, puis **relancez** tous les tests. **Résultat attendu :** ils réussissent tous.
+
+**Sur la feuille :** une règle de ce genre aurait-elle pu détecter le défaut que vous avez corrigé à l’étape 4 ? Pourquoi ?
