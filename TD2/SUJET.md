@@ -83,7 +83,7 @@ Le refactoring a un autre avantage : `ChooseBestMoveService` reçoit l’évalua
 1. le défaut : quelle classe dépendait de quelle autre classe, et pourquoi cette dépendance était nuisible ;
 2. la solution, décrite avec les expressions « interface `EndgameOracle` » et « injection par le constructeur ».
 
-**Conservez** la feuille : au TD3, vous testerez la classe qui choisit le coup, puis vous étudierez un autre défaut, dans le code des règles du jeu.
+**Conservez** la feuille : au TD3, vous testerez la classe qui choisit le coup.
 
 ## Si votre groupe est en avance
 
